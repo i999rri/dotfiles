@@ -86,6 +86,18 @@ in
       run ${git} clone --depth 1 --quiet https://github.com/tmux-plugins/tpm "$tpmDir" \
         || warnEcho "tpm を取得できなかった。次回の switch で再試行する"
     fi
+
+    # tmux.conf が @plugin で宣言したプラグイン (テーマ等) を入れる。tpm 本体
+    # だけでは見た目が反映されず、手で prefix + I を押す必要があったのを省く。
+    # install_plugins は入っているものを skip する冪等なスクリプトなので毎回
+    # 走らせてよい。tmux と git を名前で呼び、設定を $XDG_CONFIG_HOME から読む
+    # ので、どちらも渡す (tmux の起動自体は要らないスクリプト)。
+    if [ -x "$tpmDir/bin/install_plugins" ]; then
+      run env PATH="${pkgs.tmux}/bin:${pkgs.git}/bin:$PATH" \
+        XDG_CONFIG_HOME="${config.xdg.configHome}" \
+        "$tpmDir/bin/install_plugins" \
+        || warnEcho "tmux プラグインを取得できなかった。次回の switch で再試行する"
+    fi
   '';
 
   # bare repository の work-tree が $HOME なので、コミットには author の設定が
