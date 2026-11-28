@@ -192,9 +192,17 @@ in
     ];
 
     onActivation = {
-      # switch のたびに brew 自身と cask 一覧を更新し、古い cask は入れ替える
+      # cask の定義一覧は毎回更新するが (autoUpdate)、インストール済みの cask は
+      # アップグレードしない (upgrade = false)。並べたアプリはどれも自分で更新
+      # する (firefox/1password/tailscale/zen は auto_updates、windows-app は
+      # Microsoft AutoUpdate) ので、brew が面倒を見る必要がない。
+      #
+      # upgrade = true だと、唯一 auto_updates を持たない windows-app が、
+      # Microsoft の頻繁なリリースのたびに新版 (100MB 超) を毎 switch で取りに
+      # 行き、switch が重くなっていた。brew 経由で上げたいときは手で
+      # brew upgrade する。
       autoUpdate = true;
-      upgrade = true;
+      upgrade = false;
 
       # ここに書いていない cask やアプリには触らない (勝手に消さない)。
       # 宣言した一覧だけを厳密にするなら "uninstall" にする
