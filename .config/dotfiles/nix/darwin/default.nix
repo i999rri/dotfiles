@@ -62,6 +62,28 @@ in
     reattach = true;
   };
 
+  # キーボードの修飾キー再マップ。nix-darwin が hidutil の UserKeyMapping を
+  # 組み立てて流す。enableKeyMapping が全体のスイッチ。
+  #
+  # swapLeftCtrlAndFn は地球儀(Fn)キーと左 Ctrl を入れ替える。MacBook の左下隅は
+  # Fn なので、これで隅が Ctrl になる。入れ替えなので Fn 機能は失わず、元の
+  # 左 Ctrl の位置に移るだけ。
+  #
+  # Caps Lock は専用オプション (remapCapsLockToControl/Escape) が「無効化」を
+  # 持たないので、userKeyMapping で直接潰す。0x700000039 が Caps Lock、
+  # 0x700000000 は HID page 7 の usage 0 = イベント無し。実機の hidutil で
+  # 受理されることを確認済み。
+  system.keyboard = {
+    enableKeyMapping = true;
+    swapLeftCtrlAndFn = true;
+    userKeyMapping = [
+      {
+        HIDKeyboardModifierMappingSrc = 30064771129; # 0x700000039 Caps Lock
+        HIDKeyboardModifierMappingDst = 30064771072; # 0x700000000 無効
+      }
+    ];
+  };
+
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
