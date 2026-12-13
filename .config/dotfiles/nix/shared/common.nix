@@ -15,6 +15,16 @@
 
   environment.systemPackages = import ./packages.nix { inherit pkgs; };
 
+  # ターミナルと Emacs が使うフォント。どの OS でも同じ見た目にするため共有。
+  # 英数字は Iosevka (Nerd Font 版でアイコンも入る)、Iosevka に無い日本語は
+  # 更紗等幅ゴシックで補う (全角が半角 2 文字ぶんの幅で桁がそろう)。
+  # 配置先は OS 任せ (nix-darwin なら /Library/Fonts/Nix Fonts、NixOS なら
+  # fontDir)。
+  fonts.packages = [
+    pkgs.nerd-fonts.iosevka
+    pkgs.sarasa-gothic
+  ];
+
   time.timeZone = "Asia/Tokyo";
 
   programs.zsh = {
