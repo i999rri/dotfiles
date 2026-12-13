@@ -34,12 +34,15 @@ theme = AsiimovDark
 window-padding-x = 0
 window-padding-y = 0
 
-# フォント（お好みで変更してください）
-font-family = "Iosevka Nerd Font Mono"
-# Iosevka に無い日本語は更紗等幅ゴシックで。英数字が Iosevka から作られていて、
-# 全角がちょうど半角 2 文字ぶんなので、混ざっても字面と桁がそろう
-font-family = "Sarasa Mono J"
-font-size = 15 
+# フォント。いずれも別途インストール不要で再現する組み合わせにしてある。
+# 英数字 -> 日本語 -> アイコン の順にフォールバックする。
+#   JetBrains Mono     英数字。ghostty に同梱 (既定フォントそのもの)
+#   BIZ UDGothic       日本語。macOS に標準で入っている
+#   Symbols Nerd Font  Powerline/Nerd アイコン。ghostty に同梱
+font-family = "JetBrains Mono"
+font-family = "BIZ UDGothic"
+font-family = "Symbols Nerd Font"
+font-size = 15
 font-style = normal
 font-feature = -dlig
 font-feature = -liga
