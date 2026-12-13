@@ -109,14 +109,9 @@ in
 
   environment.variables.BROWSER = "wsl-browser";
 
-  # The fonts the terminal and Emacs use on Windows, for what runs here and
-  # draws its own text (Emacs's host build measures it from the font files).
-  # Sarasa is for Japanese, which Iosevka has none of.
-  fonts.packages = [
-    pkgs.nerd-fonts.iosevka
-    pkgs.sarasa-gothic
-  ];
-
+  # フォント本体 (Iosevka / Sarasa) は nix/shared/common.nix で両 OS 共通に
+  # 入れている。ここで有効にするのは NixOS 固有の fontDir だけ。
+  #
   # The fonts gathered in one directory as well, /run/current-system/sw/share/X11/fonts,
   # for what reads font files itself instead of asking fontconfig, as Emacs's host
   # build does: otherwise they are only in the store, where fontconfig's own
